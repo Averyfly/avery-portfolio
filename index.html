@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3eb">
+<title>李红宇 · Avery Li</title>
+<style>
+:root{--paper:#f7f3eb;--ink:#232f45;--soft:#535b66;--orange:#9d442c;--line:#d8cec0;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:7rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.13}h2{font-size:clamp(2.2rem,5vw,4.5rem);margin-bottom:1.5rem}p{max-width:65ch}a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:5px}
+header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}.wrap{width:min(1120px,calc(100% - 3rem));margin:auto}.bar{min-height:4.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand{font:italic 1.55rem var(--serif);white-space:nowrap}.bar nav{display:flex;gap:clamp(.75rem,3vw,2rem);font-size:.9rem}.bar nav a:hover,.bar nav [aria-current]{color:var(--orange);text-decoration:underline;text-underline-offset:.45rem}.lang{border:1px solid var(--line);background:transparent;padding:.2rem .65rem;white-space:nowrap}
+section{padding:clamp(4rem,9vw,8rem) 0}.hero{min-height:calc(100svh - 4.5rem);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line);text-align:center}
+.kicker{color:var(--orange);font-size:.86rem;letter-spacing:.13em;margin-bottom:1.25rem}
+.greeting{position:relative;width:fit-content;max-width:100%;margin:auto;isolation:isolate;font-size:clamp(2rem,8.5vw,7.8rem)}
+.greeting-line{display:grid;grid-template-columns:2.25em 2.5em 3.3em;align-items:baseline;text-align:left;font:500 1em/1.18 var(--serif);letter-spacing:-.035em;white-space:nowrap;transform:translateY(var(--lift,0px)) rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.75,.3,1)}
+.greeting-line > span:nth-child(2){text-align:right;padding-inline-end:.16em}
+.lens{position:absolute;z-index:1;inset:-110px;display:grid;place-items:center;pointer-events:none;background:#ebd9bf;color:#284138;clip-path:circle(var(--radius,0px) at var(--x,50%) var(--y,50%));visibility:hidden}
+.greeting-line:lang(en){display:block;letter-spacing:-.015em;text-align:center}
+.greeting-line:lang(en) > span:nth-child(2){text-align:initial;padding:0}
+.lens .greeting-line{translate:var(--alignment,0px) 0}
+.lens.active{visibility:visible;--radius:clamp(56px,9vw,106px)}
+
+.about{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2fr);align-items:center;gap:clamp(2rem,8vw,8rem)}.about p+p{margin-top:1rem}.badge-rig{width:min(100%,320px);margin-inline:auto;transform-origin:50% 0}.badge-rig.is-swaying{animation:sway .85s ease-in-out}
+@keyframes sway{0%,100%{transform:rotate(0deg)}35%{transform:rotate(2deg)}70%{transform:rotate(-1deg)}}
+.lanyard{display:block;position:relative;margin:auto;width:2.15rem;height:clamp(5rem,11vw,9rem);background:repeating-linear-gradient(115deg,#283750 0 3px,#2e3e59 3px 5px);border:1px solid #202c42;transform-origin:50% 0}
+.lanyard::after{content:"";position:absolute;inset:0 .28rem;border-inline:1px dashed #d28769}
+.clip{position:relative;display:block;z-index:1;margin:-.2rem auto -.55rem;width:1.65rem;height:2.25rem;border:1px solid #74736d;border-radius:.34rem .34rem .6rem .6rem;background:linear-gradient(100deg,#77766f,#ddd8ce 27%,#b3afa6 60%,#77766f);box-shadow:inset 0 1px 2px #fff9,0 3px 5px #232f4540}
+.clip::after{content:"";position:absolute;inset:auto .34rem .37rem;height:.2rem;background:#4f514d;border-radius:.15rem;box-shadow:0 1px #e5e0d7}
+.badge{position:relative;display:block;width:100%;padding:.53rem;border:1px solid #92928a;border-radius:.85rem;background:linear-gradient(135deg,#fdfbf5,#afafa3 46%,#e5e2d7 80%);box-shadow:inset 0 0 0 2px #fff9,0 13px 30px #232f4528;text-align:left;touch-action:manipulation;transform-origin:top center}
+.badge::before,.badge::after{content:"";position:absolute;z-index:1;top:30%;bottom:18%;width:.6rem;border-radius:.35rem;background:linear-gradient(90deg,#a7a79b,#faf8efb0,#a5a697a0);box-shadow:0 1px 3px #302f2b38;pointer-events:none}
+.badge::before{left:-.17rem}.badge::after{right:-.17rem}
+.badge:hover{box-shadow:inset 0 0 0 2px #fff9,0 16px 36px #232f4530}
+.badge:active{border-color:var(--orange)}
+.badge-paper{display:grid;grid-template-columns:minmax(0,1fr) 37%;gap:1.18rem .65rem;align-items:center;padding:1.3rem .9rem .9rem;border:1px solid #8b8c82;border-radius:.52rem;background:#eeebe1;color:#263f61}
+.badge-title{grid-column:1/-1;display:block;font:800 clamp(1.45rem,3.2vw,2.35rem)/.95 system-ui,sans-serif;letter-spacing:-.06em}
+.badge-field,.badge-name,.badge-school,.signature{display:block}.badge-field{color:#465b73;font:.66rem/1.5 ui-monospace,monospace;letter-spacing:.12em;margin-top:.55rem}
+.badge-name,.badge-school{padding-bottom:.25rem;border-bottom:1px solid #a9acaa;color:#232f45}.badge-name{font:italic 500 1.35rem var(--serif)}.badge-school{font:.78rem/1.35 system-ui,sans-serif}.signature{grid-column:1/-1;border-top:1px solid #abb0af;padding-top:.42rem;color:var(--orange);font:italic 1.35rem var(--serif)}
+.badge .frame{aspect-ratio:413/531;background:#d7d8d0;border:1px solid #747c78;outline:3px solid #f7f4ec;box-shadow:0 2px 6px #232f4520;display:grid;place-items:center;font:.78rem ui-monospace,monospace;transform:rotate(3deg);overflow:hidden}
+.frame img{width:100%;height:100%;object-fit:cover}
+#work{border-top:1px solid var(--line);padding-bottom:clamp(1.6rem,4vw,3rem)}.job{display:grid;grid-template-columns:9rem minmax(0,1fr) auto;align-items:center;gap:1rem;padding:1.25rem 0;border-top:1px solid var(--line)}.job:last-child{border-bottom:1px solid var(--line)}.job time{color:var(--orange);font-size:.9rem}.job h3{font-size:1.5rem;margin-bottom:.4rem}.job-highlights{margin:.65rem 0 0;padding-inline-start:1.15rem;color:var(--soft);line-height:1.55}.job-highlights li+li{margin-top:.4rem}.job-highlights li::marker{color:var(--orange)}.job-link{display:grid;place-items:center;width:2.9rem;height:2.9rem;border:1px solid var(--line);border-radius:50%;font-size:1.3rem;transition:background .2s,color .2s}.job-link span{transition:transform .25s}.job-link:hover,.job-link:focus-visible{background:var(--ink);color:var(--paper)}.job-link:hover span,.job-link:focus-visible span{transform:translate(2px,-2px)}
+.career-focus{border-inline-start:2px solid #cbb286;padding:.1rem 0 .1rem .9rem;margin:0 0 1.3rem}
+.career-roles{font-weight:650;line-height:1.55}
+.about .career-focus .career-availability{color:var(--orange);margin-top:.45rem}
+.skills{margin-top:clamp(1.9rem,4.5vw,3.6rem)}
+.skills h3{font-size:clamp(1.85rem,3.8vw,3rem);margin-bottom:1rem;letter-spacing:-.025em}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.75rem .7rem;list-style:none;padding:.25rem 0 .65rem;margin:0}
+.skill-tags li{
+  --phase:0s;position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #cbb286;border-radius:99px;padding:.32rem .9rem;
+  background:linear-gradient(155deg,#fffaf0,#f0e2c7);color:var(--ink);font-size:.88rem;
+  box-shadow:0 3px 8px #8e69201b,inset 0 1px #fff;
+  animation:skill-float 5.8s ease-in-out var(--phase) infinite;
+}
+.skill-tags li:nth-child(2){--phase:-1.1s}
+.skill-tags li:nth-child(3){--phase:-2.35s}
+.skill-tags li:nth-child(4){--phase:-3.6s}
+.skill-tags li:nth-child(5){--phase:-4.7s}
+.skill-tags li:nth-child(6){--phase:-.55s}
+.skill-tags li:nth-child(7){--phase:-1.7s}
+.skill-tags li:nth-child(8){--phase:-4.15s}
+.skill-tags li:nth-child(9){--phase:-5.2s}
+.skill-tags li::after{
+  content:"";position:absolute;z-index:-1;inset:0;width:45%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,#fffdf4ee 55%,transparent);
+  transform:translateX(-130%) skewX(-18deg);opacity:0;
+  animation:skill-shine 5.8s ease-in-out var(--phase) infinite;
+}
+@keyframes skill-float{
+  0%,100%{transform:translateY(0)}
+  48%{transform:translateY(-4px);box-shadow:0 5px 13px #bb893047,inset 0 1px #fff}
+}
+@keyframes skill-shine{
+  0%,16%{transform:translateX(-130%) skewX(-18deg);opacity:0}
+  32%{opacity:.9}
+  60%,100%{transform:translateX(280%) skewX(-18deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.skill-tags li,.skill-tags li::after{animation:none}}
+#notes{background:var(--paper);padding:0}
+.departure{position:relative;isolation:isolate;overflow:hidden;min-height:clamp(430px,83svh,840px);display:grid;place-items:center;padding:2rem 1rem;background:var(--paper)}
+.footsteps{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.footprint{position:absolute;width:clamp(.65rem,1.35vw,1.05rem);height:clamp(1.4rem,2.6vw,2rem);opacity:0;transform:translate(-50%,-50%) rotate(var(--angle)) scaleX(var(--side));color:#9d442c}
+.footprint::before,.footprint::after{position:absolute;content:"";background:currentColor;left:0;right:0}
+.footprint::before{height:64%;top:0;border-radius:65% 55% 42% 48%;clip-path:polygon(0 0,100% 0,100% 100%,24% 100%,24% 84%,0 84%)}
+.footprint::after{height:25%;bottom:0;left:21%;right:7%;border-radius:25% 18% 45% 45%}
+.departure.walking .footprint{animation:footfall .42s ease-out var(--step) forwards}
+@keyframes footfall{0%{opacity:0;scale:1.22}45%{opacity:.48}100%{opacity:.25;scale:1}}
+.ticket-scene{width:min(100%,680px);visibility:hidden;opacity:0;text-align:center;transform:scale(.16);transition:transform .65s cubic-bezier(.17,.78,.26,1.08),opacity .36s ease}
+.departure.arrived .ticket-scene{visibility:visible;transform:scale(1);opacity:1}
+.boarding-pass{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(92px,28%);text-align:left;color:#232f45;filter:drop-shadow(0 13px 18px #39291f32)}
+.ticket-main{position:relative;border-radius:1rem 0 0 1rem;padding:clamp(.8rem,4.5vw,2.2rem);min-width:0;background:repeating-radial-gradient(ellipse at 108% 101%,transparent 0 9px,#2a3d6b11 10px 11px,transparent 12px 17px),#fbf5e9}
+.ticket-heading{font:700 clamp(.7rem,1.65vw,.9rem)/1.2 ui-monospace,monospace;letter-spacing:.14em;color:var(--orange);margin-bottom:.65rem}
+.ticket-route{display:flex;align-items:baseline;gap:clamp(.25rem,1.3vw,.8rem);font:500 clamp(1.13rem,5vw,3.3rem)/1.1 var(--serif);letter-spacing:-.04em;white-space:nowrap}
+.route-arrow{color:var(--orange);font-family:system-ui;font-size:.73em}
+.flight-data{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem;margin:clamp(.8rem,3vw,1.65rem) 0 0}
+.flight-data dt{font:600 clamp(.53rem,1.4vw,.7rem)/1.3 ui-monospace,monospace;letter-spacing:.035em;color:var(--soft)}
+.flight-data dd{margin:.15rem 0 0;font:700 clamp(.65rem,2vw,1.1rem)/1.2 ui-monospace,monospace}
+.ticket-stub{position:relative;min-width:0;padding:clamp(.45rem,2.2vw,1.2rem);display:grid;align-content:center;gap:.38rem;background:#2a3d58;color:#fff4df;border:0;border-left:2px dashed #c58467;border-radius:0 1rem 1rem 0;text-align:left;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;transform:translate(var(--pull-x,0),var(--pull-y,0)) rotate(var(--pull-angle,0deg));transition:transform .35s cubic-bezier(.21,1.45,.45,1),background .25s}
+.ticket-stub:hover,.ticket-stub:focus-visible{background:#344c6c;--pull-angle:1.5deg}
+.ticket-stub.dragging{cursor:grabbing;transition:none}
+.ticket-stub.detached{pointer-events:none;opacity:0;transform:translate(var(--exit-x),var(--exit-y)) rotate(var(--exit-angle));transition:transform .5s ease-in,opacity .42s ease-in}
+.ticket-main{clip-path:var(--paper-edge,none)}
+.ticket-main::after{content:"";position:absolute;right:0;top:0;width:7px;height:var(--tear-depth,0%);pointer-events:none;background:repeating-linear-gradient(178deg,transparent 0 2px,#b4896544 3px 4px,transparent 5px 9px),linear-gradient(90deg,transparent,#e0c5a4)}
+.ticket-stub{clip-path:var(--stub-edge,none);transform-origin:left var(--tear-depth,50%)}
+.boarding-pass.is-tearing .ticket-stub,.boarding-pass.torn .ticket-stub{border-left-color:transparent;background:linear-gradient(90deg,#e4c9a6 0 4px,transparent 8px),#2a3d58}
+
+.ticket-stub[hidden],.tear-hint[hidden],.memory-jump[hidden]{display:none}
+.memory-jump{display:inline-block;margin-top:1rem;color:var(--orange);font-size:.9rem;text-decoration:underline;text-underline-offset:.3em}
+.stub-flight,.stub-seat{font:700 clamp(.85rem,2.4vw,1.3rem)/1 ui-monospace,monospace}.stub-route{font-size:clamp(.56rem,1.35vw,.77rem);line-height:1.2}
+.stub-bars{display:block;width:85%;height:clamp(.65rem,2.7vw,1.35rem);background:repeating-linear-gradient(90deg,#fff4df 0 1px,transparent 1px 3px,#fff4df 3px 5px,transparent 5px 6px,transparent 6px 9px)}
+.stub-arrow{font:1rem/1 system-ui}.tear-hint{margin:1rem auto 0;color:var(--orange);font-size:.85rem}
+.contact{padding:clamp(3rem,8vw,7.5rem) 0;background:var(--ink)}
+.contact-card{
+  display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+  background:#fbf4e8;color:var(--ink);border:1px solid #e0cdb1;
+  box-shadow:0 16px 38px #17203250;
+}
+.contact-note,.contact-invitation{padding:clamp(1.5rem,4.5vw,3.75rem);min-width:0}
+.contact-note blockquote{margin:0}
+.contact-note{margin:0;display:flex;flex-direction:column;justify-content:center}
+.contact-quote{font:500 clamp(1.75rem,3.8vw,3.5rem)/1.22 var(--serif);letter-spacing:-.025em;text-wrap:balance}
+.contact-signature{margin-top:1.25rem;font:italic 1.6rem var(--serif);color:var(--orange)}
+.contact-invitation{border-inline-start:1px dashed #cbb89e;align-self:stretch}
+.contact-invitation h2{margin-bottom:.7rem;font-size:clamp(1.8rem,3.4vw,2.65rem)}
+.contact-invitation p{color:var(--soft)}
+.contact-links{margin-top:1.4rem;display:flex;align-items:flex-start;flex-direction:column;gap:.7rem}
+.contact-links a{overflow-wrap:anywhere}
+.contact-email{background:var(--ink);color:var(--paper);padding:.45rem .7rem;border:1px solid var(--ink)}
+.contact-email:hover{background:var(--orange);border-color:var(--orange)}
+.contact .resume{border-bottom:1px solid currentColor}
+.contact .resume:hover{color:var(--orange)}
+@media(max-width:720px){
+  .contact-card{grid-template-columns:1fr}
+  .contact-invitation{border-inline-start:0;border-top:1px dashed #cbb89e}
+}
+@media(max-width:650px){.wrap{width:calc(100% - 2rem)}.bar{flex-wrap:wrap;gap:0;padding:.6rem 0}.bar nav{order:3;width:100%;justify-content:space-between;margin-top:.45rem}.hero{min-height:calc(100svh - 6.5rem)}.about{grid-template-columns:1fr}.about{gap:2rem}.badge-rig{width:min(100%,265px)}.job{grid-template-columns:minmax(0,1fr) auto;gap:.3rem .7rem}.job time{grid-column:1}.job > div{grid-column:1}.job-link{grid-column:2;grid-row:1/3;width:2.65rem;height:2.65rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.greeting-line,.job-link,.job-link span{transition:none}.badge-rig.is-swaying{animation:none}}
+</style>
+<link rel="stylesheet" href="memories.css">
+<script src="memories.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<a href="#home" class="brand">Avery Li</a>
+<nav aria-label="网站导航"><a href="#home" data-en="Home">首页</a><a href="#about" data-en="About">关于</a><a href="#work" data-en="Work">经历</a><a href="#notes" data-en="Explore">探索</a><a href="#contact" data-en="Contact">联系</a></nav>
+<button class="lang" type="button" lang="en" aria-label="Switch to English">EN</button>
+</div></header>
+<main>
+<section id="home" class="hero"><div class="wrap">
+<div class="greeting"><h1 class="greeting-line" aria-label="你好，我是李红宇。"><span data-en="Hi,">你好，</span> <span data-en="I’m">我是</span> <span data-en="Avery.">李红宇。</span></h1><span class="lens" aria-hidden="true" lang="en"><span class="greeting-line"><span>Hi,</span> <span>I’m</span> <span>Avery.</span></span></span></div>
+</div></section>
+<section id="about" class="wrap about">
+<div class="badge-rig">
+<span class="lanyard" aria-hidden="true"></span><span class="clip" aria-hidden="true"></span>
+<button class="badge" type="button">
+<span class="badge-paper"><span class="badge-title" data-en="PROFILE PASS">个人档案</span><span><span class="badge-field" data-en="NAME">姓名</span><span class="badge-name" data-en="Avery Li">李红宇</span><span class="badge-field" data-en="EDUCATION">教育背景</span><span class="badge-school" data-en="University of Edinburgh · MSc">爱丁堡大学 · 体育管理硕士</span></span><span class="frame" id="portrait" aria-hidden="true">AL</span><span class="signature" aria-hidden="true">Avery</span></span>
+</button></div>
+<div><h2 data-en="About me">关于我</h2>
+<div class="career-focus">
+<p class="career-roles" data-en="Roles I’m exploring: international project management and operations, marketing and brand activations, sports event operations, and international sales.">求职方向：海外项目管理与运营 · 市场营销与品牌活动 · 体育赛事运营 · 海外销售</p>
+<p class="career-availability" data-en="English as a working language · Available for overseas assignments of 3–6 months">英语可作为工作语言 · 可接受 3–6 个月海外出差</p>
+</div>
+<p data-en="I earned a master’s in sport management, policy and international development at the University of Edinburgh after studying journalism at Capital University of Physical Education and Sports. At the Asian Games in Japan, I used English to coordinate with the competition team and technical supplier. In China’s professional road cycling league, I coordinated ceremonies, media coverage and sponsor deliverables.">我在爱丁堡大学读体育管理、政策与国际发展硕士，本科在首都体育学院读新闻学。我在日本亚运会用英语对接竞赛团队和技术供应商，也在国内职业联赛统筹开幕与颁奖活动、媒体拍摄及赞助商权益交付。</p>
+<p data-en="Outside work, I like taking my time in unfamiliar cities. I’m drawn to warm places where people treat each other as equals and feel free to be themselves.">工作之外，我喜欢在陌生的城市慢慢走。我喜欢温暖的地方，也喜欢人与人平等相待、每个人都能自在做自己的感觉。</p></div>
+</section>
+<section id="work"><div class="wrap"><h2 data-en="Selected experience">精选经历</h2>
+<article class="job"><time>2026.06–2026.10</time><div><h3 data-en="Venue Results Manager · Aichi–Nagoya 2026 Asian Games">场馆成绩经理 · 爱知–名古屋 2026 亚运会</h3><ul class="job-highlights" role="list">
+<li data-en="Owned venue results operations for BMX freestyle and supported esports and breaking. Aligned competition, sport presentation, timing and scoring, network, and technical teams on responsibilities and deadlines.">独立负责自由式小轮车（BMX Freestyle）的场馆成绩运行，支持电竞及霹雳舞。协调竞赛、体育展示、计时计分、网络和技术团队，明确分工与交付节点。</li>
+<li data-en="Worked directly in English with Spanish supplier Bornan on equipment planning, installation, testing and issue resolution. Coordinated network and power support and equipment training for about 15 technical officials.">以英语直接对接西班牙技术供应商 Bornan，跟进设备规划、安装、测试和问题解决，协调网络与供电支持，并协调约 15 名技术官员的设备培训。</li>
+<li data-en="Coordinated contingency arrangements for staffing shortages and equipment faults. When equipment failed two days before competition, helped the teams complete the replacement in one afternoon.">针对人员短缺及设备故障协调替代方案。赛前两天发生故障，协助各方在一个下午内完成设备更换。</li>
+</ul></div><a class="job-link" href="experience/aichi-nagoya.html" data-zh-label="查看爱知·名古屋亚运会项目详情" data-en-label="Read about Aichi–Nagoya Asian Games"><span aria-hidden="true">↗</span></a></article>
+<article class="job"><time>2024.04–2026.06</time><div><h3 data-en="Operations Supervisor · China Road Cycling Professional League">运营执行主管 · 中国公路自行车职业联赛</h3><ul class="job-highlights" role="list">
+<li data-en="Independently designed and delivered opening and awards ceremonies, coordinating about 20 people across hosting, protocol and technical support. Managed schedules, staffing, materials and site flow, and wrote the annual gala proposal and run of show.">独立设计并执行开幕式和颁奖仪式，协调约 20 人的主持、礼仪与技术团队，统筹时间表、人员、物资和动线；撰写年度盛典策划案与执行流程表。</li>
+<li data-en="Coordinated with national and regional media on race previews and post-race interviews, planned WeChat content and visuals, and delivered sponsor commitments across booth placement, guest reception and video coverage.">对接全国性官方媒体和省市级融媒体，策划分站长短视频预热、赛后采访及公众号内容与视觉包装；协调赞助商展位、嘉宾接待和视频露出。</li>
+<li data-en="Liaised directly with sports bureaus, government departments and event partners, coordinated 20+ professional teams and international participants, and provided on-site interpretation.">直接对接体育局、政府相关部门和赛事合作方，协调 20 余支职业车队与外籍参赛人员，提供现场口译。</li>
+<li data-en="Worked with suppliers to consolidate material requirements and coordinate procurement, and prepared checklists, slide decks and project reviews for delivery across multiple race stops.">与供应商统计物资需求并对接采购，编制执行清单、PPT 汇报及复盘材料，支持多站赛事交付。</li>
+</ul></div><a class="job-link" href="experience/road-cycling.html" data-zh-label="查看中国公路自行车职业联赛项目详情" data-en-label="Read about China Road Cycling Professional League"><span aria-hidden="true">↗</span></a></article>
+<article class="job"><time>2022.01–2022.02</time><div><h3 data-en="Event Operations · Olympic Broadcasting Services, Beijing 2022">赛事运营统筹 · 北京 2022 冬奥会 OBS</h3><ul class="job-highlights" role="list">
+<li data-en="Connected international broadcast production needs with venue support at the Wukesong ice hockey venue, helping more than 20 staff coordinate handoffs during live coverage.">在五棵松冰球场馆衔接国际转播制作需求与现场支持，协助 20 余名工作人员做好任务交接，支持直播运行。</li>
+<li data-en="Worked directly with the Canadian broadcast camera crew, delivering start lists to each crew member and assisting with timely battery changes and filming.">直接对接加拿大转播摄像团队，逐一分发赛事出场名单（Start List），及时协助更换电池和现场拍摄。</li>
+</ul></div><a class="job-link" href="experience/beijing-obs.html" data-zh-label="查看北京冬奥会 OBS项目详情" data-en-label="Read about Beijing Winter Olympics OBS"><span aria-hidden="true">↗</span></a></article>
+<div class="skills" id="skills" role="region" aria-labelledby="skills-heading">
+<h3 id="skills-heading" data-en="What I Bring">我能带来的</h3>
+<ul class="skill-tags" role="list">
+<li data-en="Cross-cultural Communication">跨文化沟通</li>
+<li data-en="Cross-team Collaboration">跨团队协作</li>
+<li data-en="On-site Coordination">现场协调</li>
+<li data-en="Event Planning &amp; Execution">活动策划与执行</li>
+<li data-en="Supplier Coordination">供应商对接</li>
+<li data-en="Event Communications Planning">赛事传播策划</li>
+<li data-en="Sponsor &amp; Media Deliverables">赞助商权益与媒体交付</li>
+<li data-en="Team Leadership">团队带领</li>
+<li data-en="Problem-solving Under Pressure">临场应变</li>
+</ul>
+</div>
+</div></section>
+<section id="notes" aria-label="探索">
+<div class="departure">
+  <div class="footsteps" aria-hidden="true"></div>
+  <div class="ticket-scene">
+    <div class="boarding-pass">
+      <div class="ticket-main">
+        <p class="ticket-heading" data-en="BOARDING PASS">登机牌</p>
+        <p class="ticket-route"><span data-en="Beijing">北京</span><span class="route-arrow" aria-hidden="true">→</span><span>Anywhere</span></p>
+        <dl class="flight-data">
+          <div><dt data-en="FLIGHT">航班</dt><dd>AL306</dd></div>
+          <div><dt data-en="GATE">登机口</dt><dd>26</dd></div>
+          <div><dt data-en="TIME">时间</dt><dd>12:00</dd></div>
+          <div><dt data-en="SEAT">座位</dt><dd>36A</dd></div>
+        </dl>
+      </div>
+      <button type="button" class="ticket-stub" aria-describedby="tear-hint" disabled>
+        <span class="stub-flight">AL306</span>
+        <span class="stub-route">Beijing → Anywhere</span>
+        <span class="stub-seat">36A</span>
+        <span class="stub-bars" aria-hidden="true"></span>
+        <span class="stub-arrow" aria-hidden="true">↗</span>
+      </button>
+    </div>
+    <p class="tear-hint" id="tear-hint" data-en="Pull the stub to tear it off">按住右侧票根，向外拖开</p>
+    <a class="memory-jump" href="#travel-memories" hidden data-en="Travel memories ↓">旅行记忆 ↓</a>
+  </div>
+</div>
+</section>
+<section class="memory-board" data-memories id="travel-memories" aria-label="旅行记忆" hidden></section>
+</main>
+<footer class="contact" id="contact">
+  <div class="wrap contact-card">
+    <figure class="contact-note">
+      <blockquote><p class="contact-quote" data-en="I love going somewhere new and stopping for the little things I almost missed.">我喜欢走进陌生的地方，也愿意为那些差点错过的小事停下来。</p></blockquote>
+      <figcaption class="contact-signature">— Avery</figcaption>
+    </figure>
+    <div class="contact-invitation">
+      <h2 data-en="Say hello">来打个招呼吧</h2>
+      <p data-en="Have a project in mind, or a place you think I’d love? I’d like to hear from you.">如果你有个想一起做的项目，或者知道一个我可能会喜欢的地方，欢迎写信告诉我。</p>
+      <div class="contact-links">
+        <a class="contact-email" href="mailto:averyfly6321@163.com">averyfly6321@163.com</a>
+        <a class="resume" href="avery-resume.pdf" download="Avery_综合职业简历.pdf" data-en="Download résumé ↓">下载 PDF 简历 ↓</a>
+      </div>
+    </div>
+  </div>
+</footer>
+<script>
+const localized = [...document.querySelectorAll("[data-en]")].map(node => [node, node.textContent]);
+const language = document.querySelector(".lang");
+const lens = document.querySelector(".lens");
+const greeting = document.querySelector(".greeting");
+let locale = new URLSearchParams(location.search).get("lang") === "en" ? 1 : 0;
+function loadPhoto(frame, file, onLoad) {
+  const image = new Image();
+  image.onload = () => { frame.replaceChildren(image); onLoad(image); };
+  image.src = file;
+}
+loadPhoto(document.querySelector("#portrait"), "portrait.jpg", image => {
+  image.id = "portrait-image";
+  image.alt = locale ? "Portrait of Avery Li" : "李红宇的证件照";
+});
+function renderLanguage() {
+  document.documentElement.lang = locale ? "en" : "zh-CN";
+  document.title = locale ? "Avery Li · Personal website" : "李红宇 · Avery Li";
+  localized.forEach(([node, chinese]) => { node.textContent = locale ? node.dataset.en : chinese; });
+  language.textContent = locale ? "中文" : "EN";
+  language.lang = locale ? "zh-CN" : "en";
+  language.setAttribute("aria-label", locale ? "切换到中文" : "Switch to English");
+  document.querySelector("nav").setAttribute("aria-label", locale ? "Site navigation" : "网站导航");
+  document.querySelector(".ticket-stub").setAttribute("aria-label", locale ? "Tear off boarding pass stub" : "撕下登机牌票根");
+  document.querySelector(".badge").setAttribute("aria-label", locale ? "Make Avery’s badge jump" : "让李红宇的工牌跳一下");
+  greeting.querySelector("h1").setAttribute("aria-label", locale ? "Hi, I’m Avery." : "你好，我是李红宇。");
+  const alternate = locale ? ["你好，", "我是", "李红宇。"] : ["Hi,", "I’m", "Avery."];
+  lens.querySelectorAll(".greeting-line > span").forEach((segment, index) => {
+    segment.textContent = alternate[index];
+  });
+  document.querySelectorAll(".job-link").forEach(link => {
+    link.setAttribute("aria-label", locale ? link.dataset.enLabel : link.dataset.zhLabel);
+    const url = new URL(link.href);
+    if (locale) url.searchParams.set("lang", "en");
+    else url.searchParams.delete("lang");
+    link.href = url.href;
+  });
+  lens.lang = locale ? "zh-CN" : "en";
+  document.querySelector("#notes").setAttribute("aria-label", locale ? "Explore" : "探索");
+  const portrait = document.querySelector("#portrait-image");
+  if (portrait) portrait.alt = locale ? "Portrait of Avery Li" : "李红宇的证件照";
+}
+language.addEventListener("click", () => {
+  locale = 1 - locale;
+  const url = new URL(location.href);
+  if (locale) url.searchParams.set("lang", "en");
+  else url.searchParams.delete("lang");
+  history.replaceState(null, "", url);
+  renderLanguage();
+});
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
+const hero = document.querySelector(".hero");
+const badge = document.querySelector(".badge");
+const lanyard = document.querySelector(".lanyard");
+const clip = document.querySelector(".clip");
+const badgeRig = document.querySelector(".badge-rig");
+let bounce = [];
+badgeRig.addEventListener("pointerenter", event => {
+  if (event.pointerType === "mouse" && !reduceMotion.matches) badgeRig.classList.add("is-swaying");
+});
+badgeRig.addEventListener("animationend", event => {
+  if (event.target === badgeRig) badgeRig.classList.remove("is-swaying");
+});
+
+hero.addEventListener("pointermove", event => {
+  if (event.pointerType !== "mouse" || reduceMotion.matches) return;
+  const offset = (event.clientX - hero.getBoundingClientRect().left) / hero.clientWidth - .5;
+  greeting.style.setProperty("--tilt", (offset * 8) + "deg");
+  greeting.style.setProperty("--lift", "-2px");
+});
+hero.addEventListener("pointerleave", () => {
+  greeting.style.removeProperty("--tilt");
+  greeting.style.removeProperty("--lift");
+});
+const mainWords = [...greeting.querySelectorAll("h1 span")];
+const lensWords = [...lens.querySelectorAll(".greeting-line > span")];
+const lensLine = lens.querySelector(".greeting-line");
+const wordRange = document.createRange();
+let lensAlignment = 0;
+
+function centerOfWord(word) {
+  wordRange.selectNodeContents(word);
+  const rect = wordRange.getBoundingClientRect();
+  return rect.left + rect.width / 2;
+}
+
+function showLens(event) {
+  const rect = lens.getBoundingClientRect();
+  const anchors = mainWords.map(centerOfWord);
+  const offsets = lensWords.map((word, index) => anchors[index] - centerOfWord(word) + lensAlignment);
+  const end = event.clientX <= anchors[1] ? 1 : 2;
+  const progress = Math.max(0, Math.min(1, (event.clientX - anchors[end - 1]) / Math.max(1, anchors[end] - anchors[end - 1])));
+  lensAlignment = offsets[end - 1] + (offsets[end] - offsets[end - 1]) * progress;
+  lensLine.style.setProperty("--alignment", lensAlignment + "px");
+  lens.style.setProperty("--x", (event.clientX - rect.left) + "px");
+  lens.style.setProperty("--y", (event.clientY - rect.top) + "px");
+  lens.classList.add("active");
+}
+greeting.addEventListener("pointermove", event => {
+  if (event.pointerType === "mouse") showLens(event);
+});
+greeting.addEventListener("pointerleave", event => {
+  if (event.pointerType === "mouse") lens.classList.remove("active");
+});
+let touchReveal;
+greeting.addEventListener("pointerup", event => {
+  if (event.pointerType === "mouse") return;
+  showLens(event);
+  clearTimeout(touchReveal);
+  touchReveal = setTimeout(() => lens.classList.remove("active"), 1050);
+});
+badge.addEventListener("click", () => {
+  bounce.forEach(animation => animation.cancel());
+  if (reduceMotion.matches) {
+    bounce = [badge.animate([{borderColor:"#9d442c"}, {borderColor:"#c9bdad"}], 300)];
+    return;
+  }
+  const timing = {duration:760, easing:"cubic-bezier(.2,.65,.35,1)"};
+  const travel = [
+    {transform:"translateY(0)", offset:0},
+    {transform:"translateY(-27px)", offset:.26},
+    {transform:"translateY(6px)", offset:.52},
+    {transform:"translateY(-7px)", offset:.72},
+    {transform:"translateY(0)", offset:1}
+  ];
+  const scale = 27 / lanyard.offsetHeight;
+  bounce = [
+    badge.animate(travel, timing),
+    clip.animate(travel, timing),
+    lanyard.animate([
+      {transform:"scaleY(1)", offset:0},
+      {transform:"scaleY(" + (1-scale) + ")", offset:.26},
+      {transform:"scaleY(" + (1+scale*6/27) + ")", offset:.52},
+      {transform:"scaleY(" + (1-scale*7/27) + ")", offset:.72},
+      {transform:"scaleY(1)", offset:1}
+    ], timing)
+  ];
+});
+const departure = document.querySelector(".departure");
+const footprints = departure.querySelector(".footsteps");
+const stub = departure.querySelector(".ticket-stub");
+const tearHint = departure.querySelector(".tear-hint");
+const pass = departure.querySelector(".boarding-pass");
+const tearProfile = [0, 2.4, 1.2, 4.8, 2.1, 5.2, 2.6, 3.9, .9, 4.5, 2.4, 5.1, 1.4, 3.5, 0];
+
+function drawTear(progress) {
+  pass.classList.toggle("is-tearing", progress > 0);
+  if (progress === 0) {
+    ["--paper-edge", "--stub-edge", "--tear-depth"].forEach(property => pass.style.removeProperty(property));
+    return;
+  }
+  const depth = progress * 100;
+  const right = [];
+  const left = [];
+  for (const [index, notch] of tearProfile.entries()) {
+    const y = index / (tearProfile.length - 1) * 100;
+    if (y > depth) break;
+    right.push("calc(100% - " + notch + "px) " + y + "%");
+    left.push((notch * .72) + "px " + y + "%");
+  }
+  right.push("100% " + depth + "%");
+  left.push("0 " + depth + "%");
+  pass.style.setProperty("--tear-depth", depth + "%");
+  pass.style.setProperty("--paper-edge", "polygon(0 0," + right.join(",") + ",100% 100%,0 100%)");
+  pass.style.setProperty("--stub-edge", "polygon(100% 0,100% 100%,0 100%," + left.reverse().join(",") + ")");
+}
+const walkTime = 5000;
+const stepCount = 15;
+
+for (let index = 0; index < stepCount; index++) {
+  const step = document.createElement("span");
+  const progress = index / (stepCount - 1);
+  const side = index % 2 ? 1 : -1;
+  step.className = "footprint";
+  step.style.left = (8 + 84 * progress) + "%";
+  step.style.top = (10 + 78 * progress + side * 2.5 + 5 * Math.sin(progress * Math.PI * 2)) + "%";
+  step.style.setProperty("--angle", (128 - side * 8) + "deg");
+  step.style.setProperty("--side", side);
+  step.style.setProperty("--step", index * (walkTime - 420) / (stepCount - 1) + "ms");
+  footprints.append(step);
+}
+
+const departureObserver = new IntersectionObserver(entries => {
+  if (!entries.some(entry => entry.isIntersecting)) return;
+  departureObserver.disconnect();
+  departure.classList.add("walking");
+  const reveal = () => {
+    departure.classList.add("arrived");
+    stub.disabled = false;
+  };
+  if (reduceMotion.matches) reveal();
+  else setTimeout(reveal, walkTime);
+}, {threshold:.3});
+const restoringHistory = history.state?.restoreBoardingGallery === true;
+if (restoringHistory) {
+  const {restoreBoardingGallery, ...state} = history.state;
+  history.replaceState(state, "");
+} else if (performance.getEntriesByType("navigation")[0]?.type === "reload") {
+  sessionStorage.removeItem("avery-flight-AL306");
+}
+
+function restoreMemories() {
+  if (sessionStorage.getItem("avery-flight-AL306") !== "boarded") return;
+  departure.querySelector(".memory-jump").hidden = false;
+  document.querySelector("#travel-memories").hidden = false;
+}
+restoreMemories();
+departureObserver.observe(departure);
+
+let pull;
+let torn = false;
+function resetPull() {
+  pull = undefined;
+  stub.classList.remove("dragging");
+  ["--pull-x", "--pull-y", "--pull-angle"].forEach(property => stub.style.removeProperty(property));
+}
+
+function tearTicket(x, y) {
+  if (torn) return;
+  torn = true;
+  const exitX = x < 0 ? Math.min(-145, x * 1.45) : Math.max(145, x * 1.45);
+  stub.style.setProperty("--exit-x", exitX + "px");
+  stub.style.setProperty("--exit-y", (y * 1.45 + 35) + "px");
+  stub.style.setProperty("--exit-angle", (exitX < 0 ? -29 : 29) + "deg");
+  resetPull();
+  stub.classList.add("detached");
+  drawTear(1);
+  pass.classList.add("torn");
+  stub.disabled = true;
+  tearHint.hidden = true;
+  sessionStorage.setItem("avery-flight-AL306", "boarded");
+  setTimeout(() => {
+    location.assign("explore.html" + (locale ? "?lang=en" : ""));
+  }, reduceMotion.matches ? 0 : 520);
+}
+
+stub.addEventListener("pointerdown", event => {
+  if (!event.isPrimary || event.button !== 0 || torn) return;
+  pull = {id:event.pointerId, x:event.clientX, y:event.clientY, progress:0};
+  stub.setPointerCapture(event.pointerId);
+  stub.classList.add("dragging");
+});
+stub.addEventListener("pointermove", event => {
+  if (event.pointerId !== pull?.id) return;
+  const x = event.clientX - pull.x;
+  const y = event.clientY - pull.y;
+  const distance = Math.hypot(x, y);
+  const threshold = Math.min(105, Math.max(68, departure.clientWidth * .15));
+  if (distance >= threshold) {
+    tearTicket(x, y);
+    return;
+  }
+  pull.progress = Math.max(pull.progress, Math.max(0, (distance - 8) / (threshold - 8)));
+  drawTear(pull.progress);
+  const resistance = .18 + pull.progress * .34;
+  stub.style.setProperty("--pull-x", x * resistance + "px");
+  stub.style.setProperty("--pull-y", y * resistance + "px");
+  stub.style.setProperty("--pull-angle", Math.max(-16, Math.min(16, (x + y) / 7)) + "deg");
+});
+["pointerup", "pointercancel", "lostpointercapture"].forEach(type => {
+  stub.addEventListener(type, event => {
+    if (event.pointerId !== pull?.id) return;
+    resetPull();
+    drawTear(0);
+  });
+});
+stub.addEventListener("click", event => {
+  if (event.detail === 0) tearTicket(145, 24);
+});
+addEventListener("pageshow", event => {
+  if (!event.persisted) return;
+  if (torn) {
+    history.replaceState({...history.state, restoreBoardingGallery:true}, "");
+    location.reload();
+  } else {
+    restoreMemories();
+  }
+});
+const nav = [...document.querySelectorAll("nav a")];
+function updateNav() {
+  let current = nav[0];
+  for (const link of nav) {
+    if (document.querySelector(link.hash).getBoundingClientRect().top <= 180) current = link;
+  }
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) current = nav.at(-1);
+  for (const link of nav) {
+    if (link === current) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+addEventListener("scroll", updateNav, {passive:true});
+addEventListener("resize", updateNav);
+renderLanguage();
+updateNav();
+</script>
+</body>
+</html>
