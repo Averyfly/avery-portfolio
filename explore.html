@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f3eb">
+<title>旅行记忆 · Avery Li</title>
+<script>
+const travelLanguage = new URLSearchParams(location.search).get("lang") === "en" ? "?lang=en" : "";
+if (sessionStorage.getItem("avery-flight-AL306") === "boarded") {
+  document.documentElement.classList.add("boarded");
+} else {
+  location.replace("index.html" + travelLanguage + "#notes");
+}
+addEventListener("pageshow", event => {
+  if (event.persisted && sessionStorage.getItem("avery-flight-AL306") !== "boarded") {
+    document.documentElement.classList.remove("boarded");
+    location.replace("index.html" + travelLanguage + "#notes");
+  }
+});
+</script>
+<style>
+:root{--paper:#f7f3eb;--ink:#232f45;--soft:#535b66;--orange:#9d442c;--line:#d8cec0;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:7rem}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.75 system-ui,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;cursor:pointer}h1,h2,h3,p,figure{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.13}h2{font-size:clamp(2.2rem,5vw,4.5rem);margin-bottom:1.5rem}p{max-width:65ch}a:focus-visible,button:focus-visible{outline:2px solid var(--orange);outline-offset:5px}
+header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}.wrap{width:min(1120px,calc(100% - 3rem));margin:auto}.bar{min-height:4.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand{font:italic 1.55rem var(--serif);white-space:nowrap}.bar nav{display:flex;gap:clamp(.75rem,3vw,2rem);font-size:.9rem}.bar nav a:hover,.bar nav [aria-current]{color:var(--orange);text-decoration:underline;text-underline-offset:.45rem}.lang{border:1px solid var(--line);background:transparent;padding:.2rem .65rem;white-space:nowrap}
+html:not(.boarded) body{visibility:hidden}
+@media(max-width:650px){.wrap{width:calc(100% - 2rem)}.bar{min-height:3.65rem}}
+</style>
+<link rel="stylesheet" href="memories.css">
+<script src="memories.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar"><a class="brand" href="index.html#notes">← 返回登机牌</a><button class="lang" type="button" lang="en" aria-label="Switch to English">EN</button></div></header>
+<main><section class="memory-board" data-memories aria-label="旅行记忆"></section></main>
+<script>
+if (document.documentElement.classList.contains("boarded")) {
+  const back = document.querySelector(".brand");
+  const button = document.querySelector(".lang");
+  let english = Boolean(travelLanguage);
+  function renderLanguage() {
+    document.documentElement.lang = english ? "en" : "zh-CN";
+    document.title = english ? "Explore · Avery Li" : "旅行记忆 · Avery Li";
+    back.textContent = english ? "← Back to the boarding pass" : "← 返回登机牌";
+    back.href = "index.html" + (english ? "?lang=en" : "") + "#notes";
+    button.textContent = english ? "中文" : "EN";
+    button.lang = english ? "zh-CN" : "en";
+    button.setAttribute("aria-label", english ? "切换到中文" : "Switch to English");
+  }
+  button.addEventListener("click", () => {
+    english = !english;
+    history.replaceState(null, "", "explore.html" + (english ? "?lang=en" : ""));
+    renderLanguage();
+  });
+  renderLanguage();
+}
+</script>
+</body>
+</html>
