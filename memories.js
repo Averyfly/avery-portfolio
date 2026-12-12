@@ -125,7 +125,8 @@ function renderMemory() {
   const photo = cards[selected].image;
   const cover = document.createElement(photo ? "img" : "span");
   if (photo) {
-    cover.src = stories[selected].file;
+    const file = stories[selected].file;
+    cover.src = matchMedia("(max-width: 700px)").matches ? "mobile/" + file : file;
     cover.alt = entry.alt;
     dialog.style.setProperty("--photo-ratio", photo.naturalWidth / photo.naturalHeight);
   } else {
@@ -133,6 +134,31 @@ function renderMemory() {
     dialog.style.removeProperty("--photo-ratio");
   }
   original.replaceChildren(cover);
+}
+
+const thumbnailObserver = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    thumbnailObserver.unobserve(entry.target);
+    const index = cards.findIndex(card => card.button === entry.target);
+    loadThumbnail(index);
+  }
+}, {rootMargin:"180px"});
+
+function loadThumbnail(index) {
+  const card = cards[index];
+  if (card.loading) return;
+  card.loading = true;
+  const image = new Image();
+  image.draggable = false;
+  image.onload = () => {
+    card.image = image;
+    image.alt = content(index).alt;
+    card.frame.replaceChildren(image);
+    if (dialog.open && selected === index) renderMemory();
+  };
+  image.onerror = () => { card.loading = false; };
+  image.src = "thumbnails/" + stories[index].file.replace(/\.jpg$/, ".webp");
 }
 
 for (let index = 0; index < 8; index++) {
@@ -145,20 +171,11 @@ for (let index = 0; index < 8; index++) {
   const card = {button, frame, city:button.querySelector("small"), title:button.querySelector("strong"), image:null};
   cards.push(card);
   carousel.append(button);
-  if (stories[index]) {
-    const image = new Image();
-    image.draggable = false;
-    image.onload = () => {
-      card.image = image;
-      image.alt = content(index).alt;
-      frame.replaceChildren(image);
-      if (dialog.open && selected === index) renderMemory();
-    };
-    image.src = "thumbnails/" + stories[index].file.replace(/\.jpg$/, ".webp");
-  }
+  if (stories[index]) thumbnailObserver.observe(button);
   button.addEventListener("click", () => {
     if (suppressClick) return;
     selected = index;
+    if (stories[index]) loadThumbnail(index);
     renderMemory();
     dialog.showModal();
   });
