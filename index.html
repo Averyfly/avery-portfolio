@@ -11,7 +11,7 @@
 header{position:sticky;top:0;z-index:2;background:var(--paper);border-bottom:1px solid var(--line)}.wrap{width:min(1120px,calc(100% - 3rem));margin:auto}.bar{min-height:4.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}.brand{font:italic 1.55rem var(--serif);white-space:nowrap}.bar nav{display:flex;gap:clamp(.75rem,3vw,2rem);font-size:.9rem}.bar nav a:hover,.bar nav [aria-current]{color:var(--orange);text-decoration:underline;text-underline-offset:.45rem}.lang{border:1px solid var(--line);background:transparent;padding:.2rem .65rem;white-space:nowrap}
 section{padding:clamp(4rem,9vw,8rem) 0}.hero{min-height:calc(100svh - 4.5rem);display:grid;place-items:center;overflow:hidden;border-bottom:1px solid var(--line);text-align:center}
 .kicker{color:var(--orange);font-size:.86rem;letter-spacing:.13em;margin-bottom:1.25rem}
-.greeting{position:relative;width:fit-content;max-width:100%;margin:auto;isolation:isolate;font-size:clamp(2rem,8.5vw,7.8rem)}
+.greeting{touch-action:pan-y pinch-zoom;position:relative;width:fit-content;max-width:100%;margin:auto;isolation:isolate;font-size:clamp(2rem,8.5vw,7.8rem)}
 .greeting-line{display:grid;grid-template-columns:2.25em 2.5em 3.3em;align-items:baseline;text-align:left;font:500 1em/1.18 var(--serif);letter-spacing:-.035em;white-space:nowrap;transform:translateY(var(--lift,0px)) rotate(var(--tilt,0deg));transition:transform .35s cubic-bezier(.2,.75,.3,1)}
 .greeting-line > span:nth-child(2){text-align:right;padding-inline-end:.16em}
 .lens{position:absolute;z-index:1;inset:-110px;display:grid;place-items:center;pointer-events:none;background:#ebd9bf;color:#284138;clip-path:circle(var(--radius,0px) at var(--x,50%) var(--y,50%));visibility:hidden}
@@ -343,12 +343,36 @@ greeting.addEventListener("pointermove", event => {
 greeting.addEventListener("pointerleave", event => {
   if (event.pointerType === "mouse") lens.classList.remove("active");
 });
+let touchPointer;
 let touchReveal;
-greeting.addEventListener("pointerup", event => {
-  if (event.pointerType === "mouse") return;
-  showLens(event);
+let touchFrame;
+let touchPoint;
+greeting.addEventListener("pointerdown", event => {
+  if (event.pointerType === "mouse" || !event.isPrimary) return;
+  touchPointer = event.pointerId;
   clearTimeout(touchReveal);
-  touchReveal = setTimeout(() => lens.classList.remove("active"), 1050);
+  greeting.setPointerCapture(event.pointerId);
+  showLens(event);
+});
+greeting.addEventListener("pointermove", event => {
+  if (event.pointerId !== touchPointer) return;
+  touchPoint = event;
+  if (touchFrame) return;
+  touchFrame = requestAnimationFrame(() => {
+    touchFrame = undefined;
+    if (touchPointer !== undefined) showLens(touchPoint);
+  });
+});
+greeting.addEventListener("pointerup", event => {
+  if (event.pointerId !== touchPointer) return;
+  touchPointer = undefined;
+  showLens(event);
+  touchReveal = setTimeout(() => lens.classList.remove("active"), 650);
+});
+greeting.addEventListener("pointercancel", event => {
+  if (event.pointerId !== touchPointer) return;
+  touchPointer = undefined;
+  lens.classList.remove("active");
 });
 badge.addEventListener("click", () => {
   bounce.forEach(animation => animation.cancel());
