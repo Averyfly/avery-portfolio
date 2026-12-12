@@ -8,6 +8,7 @@ h1,h2,p,figure{margin:0}.intro{padding:clamp(2rem,5vw,4rem) 0 clamp(1.2rem,3vw,2
 .field-frame{aspect-ratio:4/3;background:#e9e3d9;display:grid;place-items:center;overflow:hidden}
 .field-cover .field-frame{aspect-ratio:16/9}
 .field-image figcaption{padding:.5rem 0 0}
+.field-frame picture{display:block;width:100%;height:100%;min-height:0}
 .field-frame img{display:block;width:100%;height:100%;min-height:0;object-fit:contain}
 @media(max-width:650px){.field-grid:has(> :nth-child(3):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.field-grid:has(> :nth-child(3):last-child) > :last-child{grid-column:1/-1}.field-cover .field-frame{aspect-ratio:4/3}}
 .note{background:#ece1cf;border:1px solid #d7c5ac;box-shadow:0 7px 18px #232f4510;width:min(100%,42rem)}summary{display:flex;justify-content:space-between;align-items:center;gap:.8rem;list-style:none;cursor:pointer;padding:1rem 1.2rem;border-bottom:1px solid transparent;font-weight:600}summary::-webkit-details-marker{display:none}summary:hover{background:#e7d8c1}.mark{color:var(--orange);font-size:1.5rem;line-height:1;transition:transform .25s}.note[open] summary{border-bottom-color:#d7c5ac}.note[open] .mark{transform:rotate(45deg)}.note-text{padding:1.25rem;animation:unfold .28s ease-out}.note-text p{margin-top:.85rem}@keyframes unfold{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
